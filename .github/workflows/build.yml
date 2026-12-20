@@ -15,7 +15,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check HTML asset exists
+      - name: Check HTML asset exists for f in slabotochka_pro_mobile.html db_bolid.js db_rubezh.js scenarios_v3.js; do
+  if [ ! -f "app/src/main/assets/$f" ]; then
+    echo "ERROR: Нет файла app/src/main/assets/$f"
+    exit 1
+  fi
+done
+
         run: |
           if [ ! -f app/src/main/assets/slabotochka_pro_mobile.html ]; then
             echo "ERROR: Загрузи slabotochka_pro_mobile.html в app/src/main/assets/"
